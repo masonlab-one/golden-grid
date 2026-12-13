@@ -1,0 +1,22 @@
+name: golden_matrix_example
+description: A widget and its golden matrix test.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.5.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  golden_grid:
+    path: ../
+
+flutter:
+  uses-material-design: true

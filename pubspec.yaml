@@ -1,0 +1,36 @@
+name: golden_grid
+description: Flutter golden tests as a matrix. One call draws a widget on every device, light and dark, left to right and right to left, in one image.
+version: 0.1.0
+homepage: https://github.com/masonlab-one/golden-grid
+repository: https://github.com/masonlab-one/golden-grid
+issue_tracker: https://github.com/masonlab-one/golden-grid/issues
+topics:
+  - golden
+  - testing
+  - rtl
+  - widget-test
+  - screenshot
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  alchemist: ^0.15.0
+  cupertino_ui: ^1.1.0
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  intl: ^0.20.2
+  material_ui: ^1.5.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+screenshots:
+  - description: A card drawn on two phones, light and dark, English and Urdu, from one test.
+    path: example/test/goldens/ci/plan_card.png

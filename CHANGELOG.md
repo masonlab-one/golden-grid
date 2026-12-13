@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-14
+
+### Added
+
+- `goldenMatrixTest`: one Alchemist golden that draws a widget per device, brightness and locale, with `height`,
+  `landscape`, `interact` and `switchBrightness`.
+- `GoldenMatrix`: the devices, brightnesses, locales and host of a matrix; its CI-only Alchemist `config` and
+  `configure` for `flutter_test_config.dart`; `pump`, `frame` and `pumpFrame`.
+- `GoldenDevice` presets: Android phone, iPhone, Android tablet, iPad.
+- `GoldenVariant`: one cell, with its text direction and label.
+- `GoldenHost.material`, `GoldenHost.cupertino` and `GoldenHost.adaptive`.
+- `OnFirstFrame` to open a dialog or sheet in a golden.
+
+[Unreleased]: https://github.com/masonlab-one/golden-grid/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/masonlab-one/golden-grid/releases/tag/v0.1.0
