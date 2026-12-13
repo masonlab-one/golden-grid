@@ -12,8 +12,9 @@ All notable changes to this package are documented here. The format follows
 
 - `goldenMatrixTest`: one Alchemist golden that draws a widget per device, brightness and locale, with `height`,
   `landscape`, `interact` and `switchBrightness`.
-- `GoldenMatrix`: the devices, brightnesses, locales and host of a matrix; its CI-only Alchemist `config` and
-  `configure` for `flutter_test_config.dart`; `pump`, `frame` and `pumpFrame`.
+- `GoldenMatrix`: the devices, brightnesses, locales and host of a matrix; its CI-only Alchemist `config`,
+  `configOf` and `configure` for `flutter_test_config.dart`, exact on Linux and within `hostTolerance` (1%) on
+  macOS and Windows; `pump`, `frame` and `pumpFrame`.
 - `GoldenDevice` presets: Android phone, iPhone, Android tablet, iPad.
 - `GoldenVariant`: one cell, with its text direction and label.
 - `GoldenHost.material`, `GoldenHost.cupertino` and `GoldenHost.adaptive`.

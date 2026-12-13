@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:alchemist/alchemist.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +36,13 @@ void main() {
     expect(GoldenMatrix.config.platformGoldensConfig.enabled, isFalse);
     expect(GoldenMatrix.config.ciGoldensConfig.enabled, isTrue);
     expect(declared.platformGoldensConfig.enabled, isFalse);
+  });
+
+  test('goldens compare exactly on Linux and within the host tolerance elsewhere', () {
+    final expected = Platform.isLinux ? 0.0 : GoldenMatrix.hostTolerance;
+    expect(GoldenMatrix.config.ciGoldensConfig.diffThreshold, expected);
+    expect(declared.ciGoldensConfig.diffThreshold, expected);
+    expect(GoldenMatrix.configOf(diffThreshold: 0.05).ciGoldensConfig.diffThreshold, 0.05);
   });
 
   test('the matrix lists its cells row by row: devices, then brightnesses, then locales', () {

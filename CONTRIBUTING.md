@@ -28,8 +28,8 @@ flutter test
 (cd example && flutter pub get && flutter analyze && flutter test)
 ```
 
-After a change to what is drawn, run `flutter test --update-goldens` (in the package and in `example/`), look at every
-changed image, and commit them.
+After a change to what is drawn, run `flutter test --update-goldens` on Linux (in the package and in `example/`), look
+at every changed image, and commit them. CI checks them exactly on Linux and within 1% on macOS and Windows.
 
 ## Releasing (maintainers)
 
