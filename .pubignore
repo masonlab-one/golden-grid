@@ -1,0 +1,6 @@
+.github/
+.editorconfig
+.gitignore
+**/failures/
+build/
+pubspec.lock

@@ -1,0 +1,3 @@
+# Golden tests carry this tag: `flutter test --tags golden` runs only them, `--exclude-tags golden` skips them.
+tags:
+  golden:
