@@ -28,8 +28,10 @@ writes one image with a row per device and a column per brightness and direction
 
 ![A card on an Android phone and an iPhone, light and dark, English and Urdu](https://raw.githubusercontent.com/masonlab-one/golden-grid/main/example/test/goldens/ci/plan_card.png)
 
-It is built on [Alchemist](https://pub.dev/packages/alchemist) CI goldens, which draw text as blocks so the committed
-images match on Linux, macOS and Windows. No font loading, no per-OS golden folders.
+It is built on [Alchemist](https://pub.dev/packages/alchemist) CI goldens, which draw text as blocks, so one set of
+committed images works on every host: no font loading, no per-OS golden folders. Write the images on Linux (or in
+CI); they compare exactly there, and within 1% of pixels on macOS and Windows, whose rasterisers anti-alias edges
+slightly differently. Pass `diffThreshold` to `GoldenMatrix.configure` to change that.
 
 ## Install
 

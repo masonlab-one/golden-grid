@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:alchemist/alchemist.dart';
 import 'package:flutter/foundation.dart';
@@ -27,20 +28,36 @@ final class GoldenMatrix {
   /// The tag every golden test from [goldenMatrixTest] carries. Declare it in your package's `dart_test.yaml`.
   static const String tag = 'golden';
 
-  /// Alchemist's configuration for the matrix: CI goldens only (text drawn as blocks), so the committed images match
-  /// on Linux, macOS and Windows; platform goldens stay off.
-  static const AlchemistConfig config = AlchemistConfig(
-    platformGoldensConfig: PlatformGoldensConfig(enabled: false),
-    ciGoldensConfig: CiGoldensConfig(),
+  /// The share of pixels that may differ from a golden on macOS and Windows: 1 %.
+  ///
+  /// CI goldens draw text as blocks, but each platform's rasteriser still anti-aliases rounded corners and part-pixel
+  /// edges slightly differently, so an image made on Linux differs by a fraction of a percent on the other hosts.
+  /// Linux, where CI usually writes and checks the images, compares exactly.
+  static const double hostTolerance = 0.01;
+
+  /// Alchemist's configuration for the matrix: CI goldens only (text drawn as blocks), so the committed images can be
+  /// checked on Linux, macOS and Windows; platform goldens stay off.
+  ///
+  /// [diffThreshold] is the share of pixels (0 to 1) that may differ before a golden fails. By default it is 0 on
+  /// Linux and [hostTolerance] elsewhere.
+  static AlchemistConfig configOf({double? diffThreshold}) => AlchemistConfig(
+    platformGoldensConfig: const PlatformGoldensConfig(enabled: false),
+    ciGoldensConfig: CiGoldensConfig(diffThreshold: diffThreshold ?? (Platform.isLinux ? 0 : hostTolerance)),
   );
 
-  /// For `test/flutter_test_config.dart`: runs every test in the package with [config].
+  /// [configOf] with its default threshold for this host.
+  static AlchemistConfig get config => configOf();
+
+  /// For `test/flutter_test_config.dart`: runs every test in the package with [configOf].
   ///
   /// ```dart
   /// Future<void> testExecutable(FutureOr<void> Function() testMain) => GoldenMatrix.configure(testMain);
   /// ```
-  static Future<void> configure(FutureOr<void> Function() testMain) =>
-      AlchemistConfig.runWithConfig(config: config, run: () async => testMain());
+  static Future<void> configure(FutureOr<void> Function() testMain, {double? diffThreshold}) =>
+      AlchemistConfig.runWithConfig(
+        config: configOf(diffThreshold: diffThreshold),
+        run: () async => testMain(),
+      );
 
   /// The device frames, one row each.
   final List<GoldenDevice> devices;
