@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Fixed
+
+- `GoldenMatrix.frame` and `GoldenMatrix.pumpFrame` keep the on-screen keyboard insets a test sets on `tester.view`,
+  instead of zeroing them, so a widget laid out with the keyboard open draws that way. Goldens that set no insets
+  are unchanged ([#3](https://github.com/masonlab-one/golden-grid/issues/3)).
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
@@ -20,5 +28,6 @@ All notable changes to this package are documented here. The format follows
 - `GoldenHost.material`, `GoldenHost.cupertino` and `GoldenHost.adaptive`.
 - `OnFirstFrame` to open a dialog or sheet in a golden.
 
-[Unreleased]: https://github.com/masonlab-one/golden-grid/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/masonlab-one/golden-grid/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/masonlab-one/golden-grid/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/masonlab-one/golden-grid/releases/tag/v0.1.0

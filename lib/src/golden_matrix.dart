@@ -105,7 +105,8 @@ final class GoldenMatrix {
 
   /// [variant]'s cell: [builder]'s widget inside [host], [height] high or the window's full height, with the
   /// window's size in the [MediaQuery] so breakpoints read the device. What is drawn past the edges is clipped, so a
-  /// route sliding in stays in its own cell.
+  /// route sliding in stays in its own cell. Safe-area padding is zero; on-screen keyboard insets a test sets on
+  /// `tester.view` are kept.
   ///
   /// With [switched], the cell starts in the other brightness and turns to the variant's own once [switched] is
   /// true, as a user's theme switch does.
@@ -144,7 +145,6 @@ final class GoldenMatrix {
           platformBrightness: variant.brightness,
           padding: EdgeInsets.zero,
           viewPadding: EdgeInsets.zero,
-          viewInsets: EdgeInsets.zero,
         ),
         child: ClipRect(
           child: SizedBox(

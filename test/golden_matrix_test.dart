@@ -169,6 +169,15 @@ void main() {
     );
   });
 
+  testWidgets('the frame keeps the on-screen keyboard a test opens', (tester) async {
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    addTearDown(tester.view.resetViewInsets);
+
+    await GoldenMatrix.pumpFrame(tester, const Text('Hi'));
+
+    expect(MediaQuery.viewInsetsOf(tester.element(find.text('Hi'))).bottom, 300);
+  });
+
   goldenMatrixTest(
     'one call covers both phones, both brightnesses and both directions',
     fileName: 'matrix_phones',
