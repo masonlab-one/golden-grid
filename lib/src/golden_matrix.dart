@@ -7,10 +7,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golden_grid/src/golden_device.dart';
 import 'package:golden_grid/src/golden_host.dart';
+import 'package:golden_grid/src/golden_host_builder.dart';
+import 'package:golden_grid/src/golden_interaction.dart';
 import 'package:golden_grid/src/golden_variant.dart';
-
-/// Plays a gesture or opens an overlay in a golden scenario, after its first frames.
-typedef GoldenInteraction = Future<void> Function(WidgetTester tester);
 
 /// The matrix a golden is drawn in: which devices, brightnesses and locales, and the app that hosts each cell.
 ///
