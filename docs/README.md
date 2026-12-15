@@ -17,8 +17,8 @@ step to its flow page; every page ends with links to the previous and next page 
 | 4 | [Frame one cell](flows/frame-cell.md) | `GoldenMatrix.frame`: device size, brightness, direction and the host app. |
 | 5 | [Pump, interact and switch brightness](flows/pump-and-interact.md) | What runs before the image is taken. |
 | 6 | [Test in a device frame](flows/pump-frame.md) | `GoldenMatrix.pumpFrame` for ordinary widget assertions. |
-| 7 | [Architecture](architecture.md) | The types, and how they sit on top of Alchemist and `flutter_test`. |
-| 8 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on pub.dev. |
+| 7 | [API reference](reference.md) | Every public type, setting and option in one place, and the behaviour you can rely on. |
+| 8 | [Troubleshooting and FAQ](troubleshooting.md) | Fixes for the errors people hit first, and answers to common questions. |
 
 ## Terms
 

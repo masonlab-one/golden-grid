@@ -1,6 +1,4 @@
-# Release a version
-
-_Step 8 of 8 in the [reading order](../README.md#reading-order)._
+# Releasing
 
 How a change reaches pub.dev. Publishing uses pub.dev automated publishing: GitHub's OIDC token proves the workflow, so
 no credentials are stored.
@@ -42,9 +40,3 @@ sequenceDiagram
 - The release refuses tags that are not on `main` or do not match `pubspec.yaml`.
 - The `pub.dev` environment needs a maintainer's approval.
 - A published pub.dev version cannot be deleted; it can only be retracted within seven days.
-
----
-
-<!-- nav -->
-- Previous: [Architecture](../architecture.md)
-- [Documentation home](../README.md)

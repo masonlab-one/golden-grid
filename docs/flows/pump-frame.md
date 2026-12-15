@@ -33,4 +33,4 @@ landscape, and so on, with the same host your goldens use.
 <!-- nav -->
 - Previous: [Pump, interact and switch brightness](pump-and-interact.md)
 - [Documentation home](../README.md)
-- Next: [Architecture](../architecture.md)
+- Next: [API reference](../reference.md)

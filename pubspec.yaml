@@ -1,8 +1,9 @@
 name: golden_grid
 description: Flutter golden tests as a matrix. One call draws a widget on every device, light and dark, left to right and right to left, in one image.
 version: 0.1.1
-homepage: https://github.com/masonlab-one/golden-grid
+homepage: https://docs.masonlab.one/packages/golden-grid/
 repository: https://github.com/masonlab-one/golden-grid
+documentation: https://docs.masonlab.one/packages/golden-grid/
 issue_tracker: https://github.com/masonlab-one/golden-grid/issues
 topics:
   - golden

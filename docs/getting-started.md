@@ -6,6 +6,11 @@ Start here. This page takes a Flutter package from install to committed golden i
 and direction, and links each step to the page that explains it in depth. Read it top to bottom once; then use the
 flow pages as reference.
 
+## Requirements
+
+- Flutter 3.47 or later (Dart 3.13 or later).
+- Linux to write the reference images, locally or in CI.
+
 ## The journey
 
 ```mermaid
@@ -71,8 +76,7 @@ assertions in a device frame: [Test in a device frame](flows/pump-frame.md).
 
 ## Where to go next
 
-- How the pieces fit: [Architecture](architecture.md).
-- Shipping a change to the package itself: [Release a version](flows/release.md).
+- Every public type in one place: [API reference](reference.md).
 
 ---
 

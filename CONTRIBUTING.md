@@ -33,6 +33,8 @@ at every changed image, and commit them. CI checks them exactly on Linux and wit
 
 ## Releasing (maintainers)
 
+The full release flow, with the checks each step runs, is in [RELEASING.md](https://github.com/masonlab-one/golden-grid/blob/main/RELEASING.md).
+
 1. Set `version` in `pubspec.yaml`, rename `[Unreleased]` in `CHANGELOG.md` to that version and date, and add a fresh
    `[Unreleased]` section.
 2. Merge to `main`, then create a release with a tag `vX.Y.Z` on `main` that matches the pubspec version. The `release`
