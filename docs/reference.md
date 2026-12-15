@@ -1,9 +1,9 @@
-# Architecture
+# API reference
 
 _Step 7 of 8 in the [reading order](README.md#reading-order)._
 
-A small Dart package on top of [Alchemist](https://pub.dev/packages/alchemist) and `flutter_test`. One file per public
-type under `lib/src/`, exported from `lib/golden_grid.dart`.
+Every public type in the package and the behaviour you can rely on. The package sits on top of
+[Alchemist](https://pub.dev/packages/alchemist) and `flutter_test`; import `package:golden_grid/golden_grid.dart`.
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,7 @@ flowchart LR
     OFF -.->|"used inside builders"| GMT
 ```
 
-## Types
+## Types you use
 
 | Type | Role |
 | --- | --- |
@@ -46,10 +46,11 @@ flowchart LR
 | `GoldenInteraction` | `Future<void> Function(WidgetTester)` run before the image. |
 | `OnFirstFrame` | Runs an action (open a dialog or sheet) after the first frame. |
 
-## Design rules
+## Behaviour you can rely on
 
 - **One image per component.** Every combination side by side, so a reviewer sees the RTL or dark-mode bug at once.
-- **Same images on every host.** CI goldens only; platform goldens are switched off.
+- **Same images on every machine.** Text is drawn as blocks (Alchemist's CI goldens), so images do not depend on
+  installed fonts. Write them on Linux; macOS and Windows compare with a 1% tolerance.
 - **Never hang.** Pumping uses fixed frames rather than `pumpAndSettle`, so endless animations do not block a test.
 - **Your app's real shell.** The host is replaceable, so cells render with your theme, localizations and providers.
 
@@ -58,4 +59,4 @@ flowchart LR
 <!-- nav -->
 - Previous: [Test in a device frame](flows/pump-frame.md)
 - [Documentation home](README.md)
-- Next: [Release a version](flows/release.md)
+- Next: [Troubleshooting and FAQ](troubleshooting.md)

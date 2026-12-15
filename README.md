@@ -7,6 +7,7 @@
 [![pub points](https://img.shields.io/pub/points/golden_grid)](https://pub.dev/packages/golden_grid/score)
 [![Flutter](https://img.shields.io/badge/Flutter-3.47%2B-02569B)](https://flutter.dev)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/golden-grid#licence)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/golden-grid/)
 
 One call draws a Flutter widget as a golden matrix: every device frame, light and dark, left to right and right to
 left, in one image.

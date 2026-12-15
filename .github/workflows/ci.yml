@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q "^homepage: https://docs.masonlab.one/packages/golden-grid/$" pubspec.yaml && grep -q "^documentation: https://docs.masonlab.one/packages/golden-grid/$" pubspec.yaml || { echo "::error::homepage and documentation in pubspec.yaml must be https://docs.masonlab.one/packages/golden-grid/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/golden-grid/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/golden-grid/"; exit 1; }
       # Goldens are compared on one pinned Flutter release; bump it together with a golden refresh.
       - uses: subosito/flutter-action@v2
         with:
