@@ -5,6 +5,46 @@ _Step 2 of 8 in the [reading order](../README.md#reading-order)._
 `GoldenMatrix.configure(testMain)` runs a test file (or a whole package, from `flutter_test_config.dart`) inside the
 Alchemist configuration the matrix needs.
 
+## Example
+
+Two files at the root of your package's `test/` folder and the package root. After this, every golden test in the
+package draws text as blocks, so the committed images match on Linux, macOS and Windows.
+
+`test/flutter_test_config.dart`:
+
+```dart
+import 'dart:async';
+
+import 'package:golden_grid/golden_grid.dart';
+
+Future<void> testExecutable(FutureOr<void> Function() testMain) => GoldenMatrix.configure(testMain);
+```
+
+A team that also checks images on macOS laptops with a different GPU can allow a larger share of changed pixels:
+
+```dart
+import 'dart:async';
+
+import 'package:golden_grid/golden_grid.dart';
+
+Future<void> testExecutable(FutureOr<void> Function() testMain) =>
+    GoldenMatrix.configure(testMain, diffThreshold: 0.02); // 2 % of pixels
+```
+
+`dart_test.yaml`, so the runner knows the `golden` tag:
+
+```yaml
+tags:
+  golden:
+```
+
+Then:
+
+```bash
+flutter test --update-goldens --tags golden   # write or refresh the images under test/goldens/ci/
+flutter test --exclude-tags golden            # fast unit tests only
+```
+
 ## Flow
 
 ```mermaid

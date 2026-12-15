@@ -4,6 +4,89 @@ _Step 5 of 8 in the [reading order](../README.md#reading-order)._
 
 Before Alchemist renders the image, `goldenMatrixTest` runs its `pumpBeforeTest` steps on the whole group.
 
+## Example
+
+Three ways to get a screen into the state you want before the image: tap something, open an overlay on the first
+frame, and check that a live theme switch repaints everything.
+
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:golden_grid/golden_grid.dart';
+import 'package:material_ui/material_ui.dart';
+
+class Faq extends StatefulWidget {
+  const Faq({super.key});
+
+  @override
+  State<Faq> createState() => _FaqState();
+}
+
+class _FaqState extends State<Faq> {
+  bool open = false;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      ListTile(
+        title: const Text('Can I cancel any time?'),
+        trailing: Icon(open ? Icons.expand_less : Icons.expand_more),
+        onTap: () => setState(() => open = !open),
+      ),
+      if (open) const Padding(padding: EdgeInsets.all(16), child: Text('Yes. You keep access until the period ends.')),
+    ],
+  );
+}
+
+class DeleteDialog extends StatelessWidget {
+  const DeleteDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Delete invoice?'),
+    content: const Text('This cannot be undone.'),
+    actions: [
+      TextButton(onPressed: () {}, child: const Text('Cancel')),
+      FilledButton(onPressed: () {}, child: const Text('Delete')),
+    ],
+  );
+}
+
+const phones = GoldenMatrix(devices: GoldenDevice.phones);
+
+void main() {
+  // 1. Tap: interact runs on the whole group after the first frames; the result is pumped again.
+  goldenMatrixTest(
+    'faq expanded',
+    fileName: 'faq_open',
+    matrix: phones,
+    height: 200,
+    builder: (_) => const Faq(),
+    interact: (tester) => tester.tap(find.byType(ListTile).first),
+  );
+
+  // 2. An overlay: open it from the first frame, with a mounted context.
+  goldenMatrixTest(
+    'delete dialog',
+    fileName: 'delete_dialog',
+    matrix: phones,
+    builder: (_) => OnFirstFrame(
+      action: (context) => showDialog<void>(context: context, builder: (_) => const DeleteDialog()),
+      child: const SizedBox.expand(),
+    ),
+  );
+
+  // 3. A live theme change: each cell starts in the other brightness and switches before the image.
+  goldenMatrixTest(
+    'faq after a theme switch',
+    fileName: 'faq_switched',
+    matrix: phones,
+    height: 200,
+    switchBrightness: true,
+    builder: (_) => const Faq(),
+  );
+}
+```
+
 ## Flow
 
 ```mermaid
