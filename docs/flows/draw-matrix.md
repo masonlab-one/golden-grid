@@ -5,6 +5,72 @@ _Step 3 of 8 in the [reading order](../README.md#reading-order)._
 `goldenMatrixTest(description, fileName:, builder:, ...)` declares one Alchemist golden test whose image holds every
 variant of the matrix.
 
+## Example
+
+A complete test file. The first test uses the default matrix (four devices, light and dark, English and Arabic); the
+second narrows it to phones in English and Urdu inside the app's theme.
+
+```dart
+import 'package:golden_grid/golden_grid.dart';
+import 'package:material_ui/material_ui.dart';
+
+class PlanCard extends StatelessWidget {
+  const PlanCard({required this.name, required this.price, super.key});
+
+  final String name;
+  final String price;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.all(16),
+    child: ListTile(
+      leading: Icon(Icons.workspace_premium, color: Theme.of(context).colorScheme.primary),
+      title: Text(name),
+      subtitle: Text(price),
+      trailing: FilledButton(onPressed: () {}, child: const Text('Choose')),
+    ),
+  );
+}
+
+final phonesInUrdu = GoldenMatrix(
+  devices: GoldenDevice.phones,
+  locales: const [Locale('en'), Locale('ur')],
+  host: GoldenHost.material(
+    theme: (variant) => ThemeData(colorSchemeSeed: Colors.indigo, brightness: variant.brightness),
+  ),
+);
+
+void main() {
+  // 4 devices x 2 brightnesses x 2 locales = 16 cells in plan_card_all.png
+  goldenMatrixTest(
+    'plan card, default matrix',
+    fileName: 'plan_card_all',
+    height: 120, // crop each cell: a lone component, not a full screen
+    builder: (_) => const Center(child: PlanCard(name: 'Pro', price: 'PKR 2,500 / month')),
+  );
+
+  goldenMatrixTest(
+    'plan card on phones in Urdu',
+    fileName: 'plan_card_ur',
+    matrix: phonesInUrdu,
+    height: 120,
+    builder: (_) => const Center(child: PlanCard(name: 'Pro', price: 'PKR 2,500 / month')),
+  );
+
+  goldenMatrixTest(
+    'plan card on tablets in landscape',
+    fileName: 'plan_card_tablets',
+    matrix: phonesInUrdu.copyWith(devices: GoldenDevice.tablets),
+    landscape: true,
+    height: 120,
+    builder: (_) => const Center(child: PlanCard(name: 'Pro', price: 'PKR 2,500 / month')),
+  );
+}
+```
+
+`flutter test --update-goldens` writes `test/goldens/ci/plan_card_all.png` and the other two; later runs compare
+against them.
+
 ## Flow
 
 ```mermaid

@@ -5,6 +5,68 @@ _Step 4 of 8 in the [reading order](../README.md#reading-order)._
 `GoldenMatrix.frame(variant:, builder:, host:, height:, switched:)` builds the widget tree for one cell. Both
 `goldenMatrixTest` and `pumpFrame` use it.
 
+## Example
+
+A host of your own: the app's providers and theme around every cell, Cupertino on Apple devices, and the same cell
+reused outside a golden test.
+
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:golden_grid/golden_grid.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Stand-in for your app's dependency scope (Provider, Riverpod, an InheritedWidget...).
+class AppScope extends InheritedWidget {
+  const AppScope({required this.currency, required super.child, super.key});
+
+  final String currency;
+
+  static AppScope of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AppScope>()!;
+
+  @override
+  bool updateShouldNotify(AppScope oldWidget) => currency != oldWidget.currency;
+}
+
+class PriceTag extends StatelessWidget {
+  const PriceTag({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(child: Text('${AppScope.of(context).currency} 2,500'));
+}
+
+// Your own GoldenHostBuilder: any widget tree that ends in the child.
+GoldenHostBuilder appHost() => GoldenHost.adaptive(
+  material: (variant, child) => AppScope(
+    currency: variant.locale.languageCode == 'ur' ? 'روپے' : 'PKR',
+    child: GoldenHost.material(
+      theme: (v) => ThemeData(colorSchemeSeed: Colors.teal, brightness: v.brightness),
+    )(variant, child),
+  ),
+  cupertino: (variant, child) => AppScope(
+    currency: 'PKR',
+    child: GoldenHost.cupertino()(variant, child),
+  ),
+);
+
+void main() {
+  goldenMatrixTest(
+    'price tag in the app shell',
+    fileName: 'price_tag',
+    matrix: GoldenMatrix(locales: const [Locale('en'), Locale('ur')], host: appHost()),
+    height: 80,
+    builder: (_) => const PriceTag(),
+  );
+
+  // The same cell, built by hand, for a widget test or a component catalogue.
+  testWidgets('one cell', (tester) async {
+    const variant = GoldenVariant(device: GoldenDevice.iPhone, brightness: Brightness.dark, locale: Locale('en'));
+    await tester.pumpWidget(GoldenMatrix.frame(variant: variant, host: appHost(), height: 80, builder: (_) => const PriceTag()));
+    expect(find.text('PKR 2,500'), findsOneWidget);
+    expect(variant.textDirection, TextDirection.ltr);
+  });
+}
+```
+
 ## Tree
 
 ```mermaid
