@@ -20,9 +20,7 @@ step to its flow page; every page ends with links to the previous and next page 
 | 7 | [Architecture](architecture.md) | The types, and how they sit on top of Alchemist and `flutter_test`. |
 | 8 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on pub.dev. |
 
-How the package works, from first install to every flow inside it. New here? Go to
-[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/golden-grid#readme)
-has the short pitch and quick reference.
+## Terms
 
 - **Golden:** a committed reference image that a test compares against.
 - **Variant:** one cell of the matrix: a device, a brightness, a locale and an orientation (`GoldenVariant`).
