@@ -1,9 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:golden_grid/src/golden_host_builder.dart';
 import 'package:golden_grid/src/golden_variant.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// Wraps a scenario's widget in the app it is drawn in: its theme, locale and localizations for [variant].
-typedef GoldenHostBuilder = Widget Function(GoldenVariant variant, Widget child);
 
 /// The built-in hosts. Pass your own [GoldenHostBuilder] to draw scenarios inside your app's own shell.
 abstract final class GoldenHost {
