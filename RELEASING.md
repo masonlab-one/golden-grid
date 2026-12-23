@@ -40,3 +40,4 @@ sequenceDiagram
 - The release refuses tags that are not on `main`, do not match `pubspec.yaml` or have no section in `CHANGELOG.md`.
 - The `pub.dev` environment needs a maintainer's approval.
 - A published pub.dev version cannot be deleted; it can only be retracted within seven days.
+- After a release is published, the `issues` workflow comments the version on every issue fixed in it and closes them.
