@@ -9,6 +9,8 @@ Thanks for helping. A few rules keep the package small and dependable:
 3. **Public API.** Every public member has a doc comment (`public_member_api_docs` is on). Removing or changing a
    public member is a breaking change.
 4. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md`.
+5. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+   release with its fix is published, not at merge.
 
 No contributor licence agreement is needed: contributions are accepted under the project's MIT OR Apache-2.0 licence.
 
