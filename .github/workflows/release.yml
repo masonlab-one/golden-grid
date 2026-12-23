@@ -20,6 +20,8 @@ jobs:
         run: |
           version=$(sed -n 's/^version: *//p' pubspec.yaml)
           test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match pubspec version $version"; exit 1; }
+      - name: Changelog must have the version
+        run: grep -qE "^## \[${GITHUB_REF_NAME#v}\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}"; exit 1; }
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3

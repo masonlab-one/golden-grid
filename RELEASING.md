@@ -21,7 +21,7 @@ sequenceDiagram
     M->>GH: Squash-merge
     M->>GH: Create release with tag vX.Y.Z on main
     GH->>RW: push tag vX.Y.Z
-    RW->>RW: test job: tag on main, tag matches pubspec version,<br/>analyze, test
+    RW->>RW: test job: tag on main, tag matches pubspec version,<br/>changelog has the version, analyze, test
     RW-->>M: publish job waits for "pub.dev" environment approval
     M->>RW: Approve
     RW->>PUB: dart pub publish (OIDC)
@@ -37,6 +37,6 @@ sequenceDiagram
 ## Guards
 
 - `main` is protected: pull request and the `flutter` check required, no force-push.
-- The release refuses tags that are not on `main` or do not match `pubspec.yaml`.
+- The release refuses tags that are not on `main`, do not match `pubspec.yaml` or have no section in `CHANGELOG.md`.
 - The `pub.dev` environment needs a maintainer's approval.
 - A published pub.dev version cannot be deleted; it can only be retracted within seven days.

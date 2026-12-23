@@ -38,5 +38,5 @@ The full release flow, with the checks each step runs, is in [RELEASING.md](http
 1. Set `version` in `pubspec.yaml`, rename `[Unreleased]` in `CHANGELOG.md` to that version and date, and add a fresh
    `[Unreleased]` section.
 2. Merge to `main`, then create a release with a tag `vX.Y.Z` on `main` that matches the pubspec version. The `release`
-   workflow checks the tag is on `main` and matches the pubspec, tests, and publishes to pub.dev after the `pub.dev`
-   environment approval.
+   workflow checks the tag is on `main`, matches the pubspec and has a changelog section, tests, and publishes to
+   pub.dev after the `pub.dev` environment approval.
