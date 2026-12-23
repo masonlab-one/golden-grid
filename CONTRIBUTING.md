@@ -31,7 +31,9 @@ flutter test
 ```
 
 After a change to what is drawn, run `flutter test --update-goldens` on Linux (in the package and in `example/`), look
-at every changed image, and commit them. CI checks them exactly on Linux and within 1% on macOS and Windows.
+at every changed image, and commit them. CI checks them exactly on Linux and within 1% on Windows.
+The `macos` workflow does the same on macOS after each merge; run it by hand on your branch if a change may draw
+differently there.
 
 ## Releasing (maintainers)
 

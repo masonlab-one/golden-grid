@@ -1,0 +1,33 @@
+name: macos
+# The golden tests on macOS. Not part of `ci` and not run on pull requests: hosted macOS runners can queue for a long
+# time or never come. It runs after each merge, and by hand on any branch with "Run workflow".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    # The Linux-made goldens must also pass on macOS, within GoldenMatrix.hostTolerance.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Example
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter test
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: golden-failures-macos
+          path: '**/failures/*.png'

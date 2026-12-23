@@ -35,13 +35,10 @@ jobs:
         with:
           name: golden-failures
           path: '**/failures/*.png'
-  hosts:
-    # The Linux-made goldens must also pass on macOS and Windows, within GoldenMatrix.hostTolerance.
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  windows:
+    # The Linux-made goldens must also pass on Windows, within GoldenMatrix.hostTolerance. macOS has its own workflow,
+    # macos.yml, so that no pull request waits for a macOS runner.
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
@@ -60,7 +57,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: golden-failures-${{ matrix.os }}
+          name: golden-failures-windows
           path: '**/failures/*.png'
   minimum:
     # The lowest Flutter and dependency versions the pubspec allows.
