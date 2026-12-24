@@ -10,7 +10,12 @@ permissions:
 jobs:
   macos:
     # The Linux-made goldens must also pass on macOS, within GoldenMatrix.hostTolerance.
-    runs-on: macos-latest
+    strategy:
+      # Intel runners start within seconds. Apple silicon ones can be out of stock, which must not stop the Intel job.
+      fail-fast: false
+      matrix:
+        os: [macos-26-intel, macos-26]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
@@ -29,5 +34,5 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: golden-failures-macos
+          name: golden-failures-${{ matrix.os }}
           path: '**/failures/*.png'
